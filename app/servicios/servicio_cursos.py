@@ -16,3 +16,8 @@ class ServicioCursos:
 
     def buscar_por_codigo(self, codigo: str):
         return self.__repo.obtener_por_id(codigo.strip())
+
+    def asignar_profesor(self, curso: Curso, profesor) -> None:
+        curso.asignar_profesor(profesor)
+        if hasattr(self.__repo, "asignar_profesor"):
+            self.__repo.asignar_profesor(curso.get_codigo(), profesor.get_documento())
